@@ -26,12 +26,12 @@
     },
     {
       q: "How does sim time work with the lesson programs?",
-      a: "Each program includes practice time: 3 hours with the 6-week program and 6 hours with the 12-week. Most players practice for 30 minutes right after their lesson, but you can use your practice hours however you like.",
+      a: "Every lesson includes free practice on the simulator right after it, 30 minutes after a 30-minute lesson. Extra sim time can be added at the front desk.",
       keys: ["sim", "practice", "hours"]
     },
     {
       q: "What's the expiration?",
-      a: "A 6-week program, including its practice hours, has to be used within 70 days, and a 12-week program within 100 days. That gives you some room to work around travel or a busy week.",
+      a: "A 6-week program has to be used within 70 days, and a 12-week program within 100 days. That gives you some room to work around travel or a busy week.",
       keys: ["expire", "expiration", "deadline"]
     },
     {
