@@ -26,7 +26,7 @@
     },
     {
       q: "How does sim time work with the lesson programs?",
-      a: "Every lesson includes free practice on the simulator right after it, 30 minutes after a 30-minute lesson. Extra sim time can be added at the front desk.",
+      a: "Every lesson includes free practice on the simulator right after it, 30 minutes after a 30-minute lesson. Extra sim time can be added as an add-on when you start your lesson program, but not later.",
       keys: ["sim", "practice", "hours"]
     },
     {
