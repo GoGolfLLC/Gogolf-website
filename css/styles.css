@@ -144,6 +144,20 @@ a:hover {
   margin-inline: auto;
 }
 
+.anniversary {
+  margin: 0;
+  background: var(--blue);
+  color: var(--white);
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(0.85rem, 2.8vw, 1.05rem);
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  padding: 0.4rem 0.85rem;
+  overflow-wrap: anywhere;
+}
+
 .announce {
   background: var(--navy);
   color: var(--white);
