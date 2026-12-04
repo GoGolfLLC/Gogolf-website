@@ -151,7 +151,7 @@ a:hover {
   text-align: center;
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(0.85rem, 2.8vw, 1.05rem);
+  font-size: clamp(0.68rem, 2.8vw, 1.05rem);
   line-height: 1.35;
   letter-spacing: 0.03em;
   padding: 0.4rem 0.85rem;
