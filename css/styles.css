@@ -499,6 +499,10 @@ a:hover {
   min-width: 0;
 }
 
+.eval-cards > li:only-child {
+  grid-column: 1 / -1;
+}
+
 .eval-card {
   display: flex;
   flex-direction: column;
