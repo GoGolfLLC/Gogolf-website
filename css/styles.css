@@ -1087,6 +1087,36 @@ button.btn:disabled {
   }
 }
 
+.program-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 0 0 1.25rem;
+}
+
+.program-table th:nth-child(1) {
+  white-space: normal;
+  width: 34%;
+}
+
+.program-table tbody th {
+  background: transparent;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.program-table tbody tr:nth-child(even) th {
+  background: var(--tint);
+}
+
+.program-table tr.total th,
+.program-table tr.total td {
+  font-weight: 700;
+}
+
+.combo-programs h2 {
+  margin-top: 2.25rem;
+}
+
 .year-end h2 {
   margin-top: 0.25rem;
 }
