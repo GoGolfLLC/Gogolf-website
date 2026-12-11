@@ -608,6 +608,31 @@ button.btn:disabled {
   color: var(--navy);
 }
 
+.coach-field {
+  margin: 0 0 1rem;
+}
+
+.coach-field label {
+  display: block;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.35rem;
+}
+
+.coach-field select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid #b9b9b9;
+  border-radius: 6px;
+  padding: 0.75rem 0.85rem;
+  min-height: 44px;
+}
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;
