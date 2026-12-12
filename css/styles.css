@@ -1597,6 +1597,23 @@ body.faq-chat-open {
   font-size: 2rem;
 }
 
+.merch-card .price s {
+  font-size: 0.55em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-right: 0.35rem;
+}
+
+.merch-sale {
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 700;
+  text-align: center;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin: 0 0 1.5rem;
+}
+
 .merch-options {
   color: var(--muted);
   margin-bottom: 0.75rem;
