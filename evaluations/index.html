@@ -10,6 +10,13 @@
   <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/styles.css">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zrhf4b4syy");
+</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -58,12 +65,12 @@
             <p class="coach-field">
               <label for="eval-preferred-coach">Preferred Coach</label>
               <select id="eval-preferred-coach">
-                <option value="https://app.acuityscheduling.com/schedule/ca8f92f8/appointment/101442674" selected>First available</option>
-                <option value="https://app.acuityscheduling.com/schedule.php?owner=14209514&amp;appointmentType=7679860&amp;calendarID=2816645">Filindo Colace</option>
-                <option value="https://app.acuityscheduling.com/schedule.php?owner=14209514&amp;appointmentType=86099598&amp;calendarID=1458578">Rich Stolz</option>
+                <option value="https://app.acuityscheduling.com/schedule/ca8f92f8/appointment/101442674" data-coach="first_available" selected>First available</option>
+                <option value="https://app.acuityscheduling.com/schedule.php?owner=14209514&amp;appointmentType=7679860&amp;calendarID=2816645" data-coach="filindo">Filindo Colace</option>
+                <option value="https://app.acuityscheduling.com/schedule.php?owner=14209514&amp;appointmentType=86099598&amp;calendarID=1458578" data-coach="rich">Rich Stolz</option>
               </select>
             </p>
-            <p><a class="btn" id="eval-book-golf-eval" href="https://app.acuityscheduling.com/schedule/ca8f92f8/appointment/101442674" target="_blank" rel="noopener noreferrer">Book now!<span class="sr-only"> (opens in a new tab)</span></a></p>
+            <p><a class="btn" id="eval-book-golf-eval" href="https://app.acuityscheduling.com/schedule/ca8f92f8/appointment/101442674" target="_blank" rel="noopener noreferrer" onclick="window.clarity&amp;&amp;(clarity('set','coach',document.getElementById('eval-preferred-coach').selectedOptions[0].getAttribute('data-coach')),clarity('event','book_eval'))">Book now!<span class="sr-only"> (opens in a new tab)</span></a></p>
             <script>
               (function () {
                 var coach = document.getElementById("eval-preferred-coach");
@@ -80,7 +87,7 @@
           <h2>Fitness Assessment w/ Lauren Furman</h2>
           <p class="price">$80</p>
           <p>This is an hour-long assessment that includes your set up, rotation of the hips/pelvis, torso rotation, lower body mobility and single leg balance, shoulder mobility, wrist, neck and forearm movement. Your core and breathing will be assessed to see if there are any restrictions in your rotation that we can address. You will leave with exercises that you can do at home and as well before you play! This is the first step in incorporating fitness into your golf game to maximize power, reduce injuries and feel better playing!</p>
-          <p><a class="btn" href="https://app.acuityscheduling.com/schedule/b61debab/appointment/75999154/calendar/11770564" target="_blank" rel="noopener noreferrer">Book Now!<span class="sr-only"> (opens in a new tab)</span></a></p>
+          <p><a class="btn" href="https://app.acuityscheduling.com/schedule/b61debab/appointment/75999154/calendar/11770564" target="_blank" rel="noopener noreferrer" onclick="window.clarity&&clarity('event','book_fitness_lauren')">Book Now!<span class="sr-only"> (opens in a new tab)</span></a></p>
         </div>
       </div>
     </section>
