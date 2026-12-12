@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 ALLOWED_EXTERNAL = {
     "https://app.acuityscheduling.com/schedule.php?owner=14209514",
+    "https://app.acuityscheduling.com/schedule.php?owner=14209514&appointmentType=7679860&calendarID=2816645",
+    "https://app.acuityscheduling.com/schedule.php?owner=14209514&appointmentType=86099598&calendarID=1458578",
     "https://app.acuityscheduling.com/schedule/ca8f92f8/?categories[]=Lessons",
     "https://app.acuityscheduling.com/schedule/b61debab/appointment/75999154/calendar/11770564",
     "https://app.acuityscheduling.com/schedule.php?owner=14209514&appointmentType=category:Lessons",
