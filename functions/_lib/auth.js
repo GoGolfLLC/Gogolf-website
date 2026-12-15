@@ -250,6 +250,7 @@ export async function upcomingAppointments(env, email) {
   url.searchParams.set("email", email);
   url.searchParams.set("minDate", minDate);
   url.searchParams.set("max", "50");
+  url.searchParams.set("direction", "ASC");
   url.searchParams.set("excludeForms", "true");
   const token = btoa(`${env.ACUITY_USER_ID}:${env.ACUITY_API_KEY}`);
   let res;
@@ -268,7 +269,7 @@ export async function upcomingAppointments(env, email) {
     if (isHiddenBooking(appt)) return false;
     const when = Date.parse(appt.datetime);
     return Number.isFinite(when) && when >= now - 60 * 1000;
-  }).sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).map((appt) => ({
+  }).sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).slice(0, 10).map((appt) => ({
     when: formatWhen(appt.datetime),
     type: String(appt.type || "Appointment"),
     calendar: String(appt.calendar || "")
