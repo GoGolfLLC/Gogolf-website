@@ -275,6 +275,103 @@ export async function upcomingAppointments(env, email) {
   return { connected: true, error: false, items };
 }
 
+export async function memberPackages(env, email) {
+  if (!acuityConfigured(env)) return { error: true, groups: null };
+  const url = new URL("https://acuityscheduling.com/api/v1/certificates");
+  url.searchParams.set("email", email);
+  const token = btoa(`${env.ACUITY_USER_ID}:${env.ACUITY_API_KEY}`);
+  let res;
+  try {
+    res = await fetch(url, { headers: { Authorization: `Basic ${token}`, Accept: "application/json" } });
+  } catch (err) {
+    return { error: true, groups: null };
+  }
+  if (!res.ok) return { error: true, groups: null };
+  const data = await res.json();
+  return { error: false, groups: activePackages(data, email) };
+}
+
+export function activePackages(list, email, now = new Date()) {
+  const groups = { "Simulator time": [], Lessons: [], "Other packages": [] };
+  for (const item of Array.isArray(list) ? list : []) {
+    if (item.email && String(item.email).trim().toLowerCase() !== email) continue;
+    if (!packageIsActive(item, now)) continue;
+    const name = String(item.name || "Package");
+    const group = packageGroup(name);
+    groups[group].push({
+      name,
+      code: String(item.certificate || ""),
+      balance: packageBalance(item),
+      expires: packageExpires(item.expiration)
+    });
+  }
+  return groups;
+}
+
+function packageGroup(name) {
+  if (/simulator|simuator|hours per month|sim subscription/i.test(name)) return "Simulator time";
+  if (/lessons/i.test(name)) return "Lessons";
+  return "Other packages";
+}
+
+function packageIsUnlimited(item) {
+  return /unlimited/i.test(String(item.name || ""));
+}
+
+function packageIsActive(item, now) {
+  if (packageExpired(item.expiration, now)) return false;
+  if (packageIsUnlimited(item)) return true;
+  const hasMinutes = item.remainingMinutes !== null && item.remainingMinutes !== undefined && item.remainingMinutes !== "";
+  const hasCounts = item.remainingCounts !== null && item.remainingCounts !== undefined && item.remainingCounts !== "";
+  if (hasMinutes) return Number(item.remainingMinutes) > 0;
+  if (hasCounts) return Number(item.remainingCounts) > 0;
+  return false;
+}
+
+function packageExpired(expiration, now) {
+  if (!expiration) return false;
+  const day = String(expiration).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(now);
+  return day < today;
+}
+
+function packageBalance(item) {
+  if (packageIsUnlimited(item)) return "Unlimited";
+  const hasMinutes = item.remainingMinutes !== null && item.remainingMinutes !== undefined && item.remainingMinutes !== "";
+  if (hasMinutes) return formatMinutesLeft(Number(item.remainingMinutes));
+  return `${item.remainingCounts} left`;
+}
+
+function formatMinutesLeft(totalMinutes) {
+  const total = Math.max(0, Math.round(totalMinutes));
+  const hrs = Math.floor(total / 60);
+  const mins = total % 60;
+  const hrLabel = hrs === 1 ? "hr" : "hrs";
+  if (hrs && mins) return `${hrs} ${hrLabel} ${mins} min left`;
+  if (hrs) return `${hrs} ${hrLabel} left`;
+  return `${mins} min left`;
+}
+
+function packageExpires(expiration) {
+  if (!expiration) return "No expiration";
+  const day = String(expiration).slice(0, 10);
+  const date = new Date(`${day}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return "No expiration";
+  const text = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  }).format(date);
+  return `Expires ${text}`;
+}
+
 function formatWhen(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
