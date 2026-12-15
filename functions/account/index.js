@@ -1,4 +1,5 @@
 import { acuityConfigured, escapeHtml, loginConfigured, memberPackages, readSession, sessionCookie, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
+import { lessonsSection } from "../_lib/lessons.js";
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -79,6 +80,7 @@ async function portalHtml(env, session) {
   }
   const book = simulatorUrl(session);
   const packages = await memberPackages(env, session.email);
+  const lessons = await lessonsSection(env, session.email);
   return pageShell("My Go Golf", `
     <h1>My Go Golf</h1>
     <p>Signed in as ${escapeHtml(session.email)}</p>
@@ -93,6 +95,7 @@ async function portalHtml(env, session) {
     </article>
     <h2>Packages</h2>
     ${packagesMarkup(packages)}
+    ${lessons}
     <h2>Upcoming bookings</h2>
     ${list}
     <form method="post" action="/api/auth/logout"><button class="btn" type="submit">Log out</button></form>

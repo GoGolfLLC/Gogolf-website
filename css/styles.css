@@ -1677,6 +1677,84 @@ body.faq-chat-open {
   margin-top: 0;
 }
 
+.account-lessons h3 {
+  font-size: 1.15rem;
+  margin: 1.1rem 0 0.45rem;
+}
+
+.lesson + .lesson,
+.score-block + .score-block {
+  border-top: 1px solid var(--line);
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+}
+
+.lesson-date {
+  margin-bottom: 0.35rem;
+}
+
+.lesson-type {
+  font-weight: 700;
+  margin: 0.65rem 0 0.15rem;
+}
+
+.lesson-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 0.65rem;
+}
+
+.score-name,
+.score-course {
+  margin-bottom: 0.35rem;
+}
+
+.account-scores {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin: 0.35rem 0 0.5rem;
+}
+
+.account-scores th,
+.account-scores td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.4rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.account-scores th {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.account-scores tr.is-latest td {
+  background: var(--tint);
+  font-weight: 700;
+}
+
+.account-scores tr.is-latest td:first-child {
+  box-shadow: inset 3px 0 0 var(--navy);
+}
+
+.account-older {
+  margin: 0.35rem 0 1rem;
+}
+
+.account-older summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 0.65rem 0;
+}
+
+.account-older[open] .when-closed,
+.account-older:not([open]) .when-open {
+  display: none;
+}
+
 @media (min-width: 700px) {
   .merch-grid {
     grid-template-columns: 1fr 1fr;
