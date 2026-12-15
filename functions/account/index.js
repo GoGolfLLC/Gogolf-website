@@ -1,15 +1,15 @@
-import { acuityConfigured, escapeHtml, loginConfigured, memberPackages, readSession, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
+import { acuityConfigured, escapeHtml, loginConfigured, memberPackages, readSession, sessionCookie, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
 
 export async function onRequestGet(context) {
   const { request, env } = context;
   const session = await readSession(request, env);
   const html = session ? await portalHtml(env, session) : loginHtml(loginConfigured(env));
-  return new Response(html, {
-    headers: {
-      "content-type": "text/html; charset=utf-8",
-      "cache-control": "no-store"
-    }
+  const headers = new Headers({
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store"
   });
+  if (session) headers.append("Set-Cookie", await sessionCookie(env, session.email, session.name));
+  return new Response(html, { headers });
 }
 
 function loginHtml(ready) {
@@ -83,6 +83,14 @@ async function portalHtml(env, session) {
     <h1>My Go Golf</h1>
     <p>Signed in as ${escapeHtml(session.email)}</p>
     <p><a class="btn" href="${escapeHtml(book)}" target="_blank" rel="noopener noreferrer">Book a simulator<span class="sr-only"> (opens in a new tab)</span></a></p>
+    <article class="account-card">
+      <h2>The Go Golf Cup — 2027 Winter League</h2>
+      <p>Season starts January 4, 2027. 10 weeks of 9-hole simulator rounds.</p>
+      <p>Sign-ups close January 11, 2027.</p>
+      <p>Entry: $350 + tax</p>
+      <p><a class="btn" href="https://square.link/u/N4MWJ485" target="_blank" rel="noopener noreferrer">Sign up<span class="sr-only"> (opens in a new tab)</span></a></p>
+      <p><a href="/leagues/">See current players and rules</a></p>
+    </article>
     <h2>Packages</h2>
     ${packagesMarkup(packages)}
     <h2>Upcoming bookings</h2>

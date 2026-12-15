@@ -1663,6 +1663,20 @@ body.faq-chat-open {
   font-size: 0.85rem;
 }
 
+.account-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
+  padding: 1.1rem 1.15rem 1.2rem;
+  margin: 0 0 1.5rem;
+}
+
+.account-card h2 {
+  font-size: 1.35rem;
+  margin-top: 0;
+}
+
 @media (min-width: 700px) {
   .merch-grid {
     grid-template-columns: 1fr 1fr;
