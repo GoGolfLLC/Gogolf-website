@@ -5,7 +5,7 @@
 
 const SESSION_COOKIE = "gg_session";
 const OTP_COOKIE = "gg_otp";
-const SESSION_SECONDS = 60 * 60 * 24 * 14;
+const SESSION_SECONDS = 60 * 60 * 24 * 90;
 const CODE_SECONDS = 60 * 10;
 const MAX_ATTEMPTS = 5;
 const EMAIL_LIMIT = 5;
