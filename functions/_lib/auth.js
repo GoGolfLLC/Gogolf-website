@@ -265,6 +265,7 @@ export async function upcomingAppointments(env, email) {
     const apptEmail = String(appt.email || "").trim().toLowerCase();
     if (apptEmail !== email) return false;
     if (appt.canceled) return false;
+    if (isHiddenBooking(appt)) return false;
     const when = Date.parse(appt.datetime);
     return Number.isFinite(when) && when >= now - 60 * 1000;
   }).sort((a, b) => Date.parse(a.datetime) - Date.parse(b.datetime)).map((appt) => ({
@@ -273,6 +274,15 @@ export async function upcomingAppointments(env, email) {
     calendar: String(appt.calendar || "")
   }));
   return { connected: true, error: false, items };
+}
+
+const HIDDEN_BOOKING_IDS = new Set([100546536, 100546548]);
+
+export function isHiddenBooking(appt) {
+  const id = Number(appt && appt.appointmentTypeID);
+  if (HIDDEN_BOOKING_IDS.has(id)) return true;
+  const name = String(appt && appt.type || "").trim().toLowerCase();
+  return name.startsWith("post-lesson practice");
 }
 
 export async function memberPackages(env, email) {
