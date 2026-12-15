@@ -1624,6 +1624,40 @@ body.faq-chat-open {
   margin-bottom: 0;
 }
 
+.account-panel {
+  max-width: 36rem;
+}
+
+.account-panel label {
+  display: block;
+  font-weight: 700;
+  margin: 0.9rem 0 0.35rem;
+}
+
+.account-panel input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #b9b9b9;
+  border-radius: 6px;
+  min-height: 44px;
+  background: var(--white);
+}
+
+.account-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.account-list li {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 0;
+}
+
 @media (min-width: 700px) {
   .merch-grid {
     grid-template-columns: 1fr 1fr;

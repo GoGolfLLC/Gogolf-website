@@ -41,6 +41,7 @@ Open http://localhost:8000 . Page addresses look like http://localhost:8000/eval
 | Instructors | `/instructors` | `/instructors-1` |
 | eGift Card | `/egift-card` | |
 | Merchandise | `/merchandise` | |
+| My Go Golf | `/account` | Log in with an emailed code |
 | Contact Us | `/contact-us` | |
 | Cancellations | `/cancellations` | |
 | Corporate Memberships | `/corporate-memberships` | |
