@@ -1,4 +1,4 @@
-import { acuityConfigured, escapeHtml, loginConfigured, readSession, sessionCookie, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
+import { acuityConfigured, escapeHtml, loginConfigured, memberPackages, readSession, sessionCookie, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
 
 export async function onRequestGet(context) {
   const { request, env } = context;
@@ -78,6 +78,7 @@ async function portalHtml(env, session) {
     list = `<ul class="account-list">${bookings.items.map((item) => `<li><strong>${escapeHtml(item.type)}</strong><br>${escapeHtml(item.when)}${item.calendar ? `<br>${escapeHtml(item.calendar)}` : ""}</li>`).join("")}</ul>`;
   }
   const book = simulatorUrl(session);
+  const packages = await memberPackages(env, session.email);
   return pageShell("My Go Golf", `
     <h1>My Go Golf</h1>
     <p>Signed in as ${escapeHtml(session.email)}</p>
@@ -90,10 +91,26 @@ async function portalHtml(env, session) {
       <p><a class="btn" href="https://square.link/u/N4MWJ485" target="_blank" rel="noopener noreferrer">Sign up<span class="sr-only"> (opens in a new tab)</span></a></p>
       <p><a href="/leagues/">See current players and rules</a></p>
     </article>
+    <h2>Packages</h2>
+    ${packagesMarkup(packages)}
     <h2>Upcoming bookings</h2>
     ${list}
     <form method="post" action="/api/auth/logout"><button class="btn" type="submit">Log out</button></form>
   `);
+}
+
+export function packagesMarkup(packages) {
+  if (!packages || packages.error || !packages.groups) return `<p>Couldn't load your packages right now.</p>`;
+  const order = ["Simulator time", "Lessons", "Other packages"];
+  const blocks = order.filter((name) => packages.groups[name].length).map((name) => {
+    const items = packages.groups[name].map((item) => {
+      const code = item.code ? `<br><span class="account-code">${escapeHtml(item.code)}</span>` : "";
+      return `<li><strong>${escapeHtml(item.name)}</strong>${code}<br>${escapeHtml(item.balance)}<br>${escapeHtml(item.expires)}</li>`;
+    }).join("");
+    return `<h3>${escapeHtml(name)}</h3><ul class="account-list">${items}</ul>`;
+  });
+  if (!blocks.length) return `<p>No active packages.</p>`;
+  return blocks.join("");
 }
 
 function pageShell(title, body) {

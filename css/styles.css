@@ -1658,6 +1658,11 @@ body.faq-chat-open {
   padding: 0.75rem 0;
 }
 
+.account-code {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .account-card {
   background: var(--white);
   border: 1px solid var(--line);
