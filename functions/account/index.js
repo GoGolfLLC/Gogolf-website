@@ -1,15 +1,15 @@
-import { acuityConfigured, escapeHtml, loginConfigured, readSession, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
+import { acuityConfigured, escapeHtml, loginConfigured, readSession, sessionCookie, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
 
 export async function onRequestGet(context) {
   const { request, env } = context;
   const session = await readSession(request, env);
   const html = session ? await portalHtml(env, session) : loginHtml(loginConfigured(env));
-  return new Response(html, {
-    headers: {
-      "content-type": "text/html; charset=utf-8",
-      "cache-control": "no-store"
-    }
+  const headers = new Headers({
+    "content-type": "text/html; charset=utf-8",
+    "cache-control": "no-store"
   });
+  if (session) headers.append("Set-Cookie", await sessionCookie(env, session.email, session.name));
+  return new Response(html, { headers });
 }
 
 function loginHtml(ready) {
