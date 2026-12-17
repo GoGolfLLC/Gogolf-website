@@ -49,12 +49,13 @@ export async function lessonsSection(env, email) {
   }
 }
 
+const VIDEO_REMINDER = "Reminder: check your V1 app for your most recent lesson video.";
+
 export function lessonsMarkup(data) {
   const students = data && Array.isArray(data.students) ? data.students : [];
   if (!students.length) return "";
   const blocks = students.map((student) => studentBlock(student, students.length > 1)).filter(Boolean);
-  if (!blocks.length) return "";
-  return `<section class="account-card account-lessons"><h2>My lessons</h2>${blocks.join("")}</section>`;
+  return `<section class="account-card account-lessons"><h2>My lessons</h2><p>${VIDEO_REMINDER}</p>${blocks.join("")}</section>`;
 }
 
 function studentBlock(student, showName) {
