@@ -40,6 +40,7 @@ const html = lessonsMarkup({
   }]
 });
 
+check("reminds students to check the V1 app", html.includes("<h2>My lessons</h2><p>Reminder: check your V1 app for your most recent lesson video.</p>") && html.indexOf("Reminder:") < html.indexOf("Lesson notes"));
 check("newest lesson is first", html.indexOf("3/22/2026") < html.indexOf("3/15/2026") && html.indexOf("3/15/2026") < html.indexOf(">3/8/2026"));
 check("older lessons sit behind the toggle", html.includes("Show older lessons") && html.indexOf("Show older lessons") < html.indexOf("Thursday (make-up)"));
 check("does not show remaining time", !html.includes("99 hours left") && !html.includes("still hidden") && !html.includes("REMAINING"));
@@ -51,6 +52,10 @@ check("driver rows have no date", html.includes(">81<span") && html.includes(">7
 
 const five = lessonsMarkup({ students: [{ name: "Alex Sample", lessons: notes.slice(1), tests: [] }] });
 check("five lessons do not get a toggle", !five.includes("Show older lessons") && five.includes("Lesson notes"));
+
+const empty = lessonsMarkup({ students: [{ name: "Alex Sample", lessons: [], tests: [] }] });
+check("reminder shows with no notes or scores", empty.includes("<h2>My lessons</h2><p>Reminder: check your V1 app for your most recent lesson video.</p>") && !empty.includes("Lesson notes") && !empty.includes("Test scores") && !empty.includes("<a "));
+check("no matched students still hides the section", lessonsMarkup({ students: [] }) === "" && lessonsMarkup({}) === "");
 
 const roster = [
   ["Email", "Student", "Lesson Sheet ID", "Show"],
