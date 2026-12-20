@@ -1,6 +1,7 @@
 // View-only lesson notes and test scores for a signed-in student.
 // Reads the roster, then only these tabs on that student's sheet:
-// "Lesson Notes", "Wedge Test", "Iron Test", "Driver Test".
+// "Lesson Notes" (or "Sheet1" when "Lesson Notes" is missing),
+// "Wedge Test", "Iron Test", "Driver Test".
 // Never request "Evaluations" or any tab named after a person.
 
 import { escapeHtml } from "./auth.js";
@@ -13,6 +14,7 @@ const RECENT_LESSONS = 5;
 
 const ROSTER_RANGE = "A:D";
 const NOTES_RANGE = "'Lesson Notes'!A:F";
+const SHEET1_NOTES_RANGE = "'Sheet1'!A:F";
 const TEST_SPECS = [
   {
     name: "Wedge Test",
@@ -37,7 +39,7 @@ const TEST_SPECS = [
   }
 ];
 
-export const READ_RANGES = [ROSTER_RANGE, NOTES_RANGE, ...TEST_SPECS.flatMap((spec) => spec.courseRange ? [spec.courseRange, spec.logRange] : [spec.logRange])];
+export const READ_RANGES = [ROSTER_RANGE, NOTES_RANGE, SHEET1_NOTES_RANGE, ...TEST_SPECS.flatMap((spec) => spec.courseRange ? [spec.courseRange, spec.logRange] : [spec.logRange])];
 
 export async function lessonsSection(env, email) {
   try {
@@ -107,13 +109,15 @@ function scoreTable(rows) {
 }
 
 export function parseLessonNotes(values) {
-  const rows = Array.isArray(values) ? values.slice(1) : [];
+  const table = Array.isArray(values) ? values : [];
+  const notesIndex = notesColumn(table[0]);
+  const rows = table.slice(1);
   const lessons = [];
   let current = null;
   for (const row of rows) {
     const date = raw(row, 0);
     const type = raw(row, 2);
-    const note = blank(raw(row, 3)) ? raw(row, 4) : raw(row, 3);
+    const note = lessonNote(row, notesIndex);
     if (!blank(date)) {
       current = { date, entries: [] };
       lessons.push(current);
@@ -123,6 +127,19 @@ export function parseLessonNotes(values) {
     current.entries.push({ type, note });
   }
   return lessons;
+}
+
+function notesColumn(header) {
+  if (!Array.isArray(header)) return -1;
+  for (let i = 0; i < header.length; i++) {
+    if (String(header[i] || "").trim().toLowerCase() === "notes") return i;
+  }
+  return -1;
+}
+
+function lessonNote(row, notesIndex) {
+  if (notesIndex >= 0 && notesIndex !== 3) return raw(row, notesIndex);
+  return blank(raw(row, 3)) ? raw(row, 4) : raw(row, 3);
 }
 
 export function parseScoreLog(values, hasDate) {
@@ -208,8 +225,12 @@ async function fetchStudent(token, email) {
 }
 
 async function loadSheet(token, spreadsheetId) {
-  const notes = await readRange(token, spreadsheetId, NOTES_RANGE);
+  let notes = await readRange(token, spreadsheetId, NOTES_RANGE);
   if (notes.unauthorized || notes.error) return notes;
+  if (notes.missing) {
+    notes = await readRange(token, spreadsheetId, SHEET1_NOTES_RANGE);
+    if (notes.unauthorized || notes.error) return notes;
+  }
   const tests = [];
   for (const spec of TEST_SPECS) {
     const log = await readRange(token, spreadsheetId, spec.logRange);
@@ -278,7 +299,7 @@ export function rangeAllowed(spreadsheetId, range) {
   if (spreadsheetId === ROSTER_ID) {
     return range === ROSTER_RANGE || /^'(?:[^']|'')+'!A:D$/.test(range);
   }
-  return range === NOTES_RANGE || TEST_SPECS.some((spec) => range === spec.logRange || (spec.courseRange && range === spec.courseRange));
+  return range === NOTES_RANGE || range === SHEET1_NOTES_RANGE || TEST_SPECS.some((spec) => range === spec.logRange || (spec.courseRange && range === spec.courseRange));
 }
 
 async function readRange(token, spreadsheetId, range) {
