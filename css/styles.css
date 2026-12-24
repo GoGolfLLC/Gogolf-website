@@ -1120,6 +1120,11 @@ button.btn:disabled {
   margin-top: 1.15rem;
 }
 
+.year-end h4 {
+  font-size: 1.15rem;
+  margin: 0.35rem 0 0.75rem;
+}
+
 .putting-photo {
   margin: 1.25rem auto;
   max-width: 400px;
@@ -1219,6 +1224,23 @@ button.btn:disabled {
 
 .week .speed-table {
   margin-bottom: 0.65rem;
+}
+
+.review-table {
+  table-layout: auto;
+}
+
+.review-table th:nth-child(1),
+.review-table td:nth-child(1),
+.review-table th:nth-child(2),
+.review-table td:nth-child(2) {
+  width: auto;
+}
+
+@media (max-width: 800px) {
+  .review-table {
+    min-width: 48rem;
+  }
 }
 
 .week-note {
