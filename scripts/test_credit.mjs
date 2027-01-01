@@ -39,7 +39,7 @@ check("no rows hides the player payload", playerCredit([creditRows[0]], [totalRo
 const html = creditMarkup(playerCredit(creditRows, totalRows, "alex@example.com"));
 check("shows the required policy wording", html.includes(POLICY));
 check("shows total active balance from K-L, not expired remaining", html.includes("Total Active Balance: $50.00") && !html.includes("$99.00") && !html.includes("Secret other event") && !html.includes("Other Player"));
-check("lists the requested columns", html.includes(">Event</th>") && html.includes(">Date Earned</th>") && html.includes(">Amount Earned</th>") && html.includes(">Remaining</th>") && html.includes(">Expires</th>") && html.includes(">Status</th>"));
+check("lists the requested fields", html.includes("League prize") && html.includes("Date Earned:") && html.includes("Amount Earned:") && html.includes("Remaining:") && html.includes("Expires:") && html.includes("Status:"));
 check("marks expired credit as not spendable", html.includes("Expired — not spendable") && html.includes("Unused amount that expired") && html.includes("$15.00"));
 check("newest credit appears first in the table", html.indexOf("League prize") < html.indexOf("Older prize") && html.indexOf("Older prize") < html.indexOf("Expired prize"));
 check("escapes credit html", creditMarkup({ total: "$1.00", credits: [{ event: "A <b> & C", earned: "1/1/2026", amount: "$1.00", remaining: "$1.00", expires: "1/1/2028", status: "Active" }] }).includes("A &lt;b&gt; &amp; C"));

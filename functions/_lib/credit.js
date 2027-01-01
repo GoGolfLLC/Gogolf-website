@@ -73,20 +73,20 @@ export function creditMarkup(data) {
   const sampleNote = data && data.sample
     ? `<p class="account-credit-sample">${SAMPLE_LABEL}. These rows are not a real player balance.</p>`
     : "";
-  return `<section class="account-card account-credit"><h2>Shop Credit</h2>${sampleNote}<p class="account-credit-balance">Total Active Balance: ${escapeHtml(total)}</p><p>${POLICY}</p>${creditTable(credits)}</section>`;
+  return `<section class="account-card account-credit"><h2>Shop Credit</h2>${sampleNote}<p class="account-credit-balance">Total Active Balance: ${escapeHtml(total)}</p><p>${POLICY}</p>${creditList(credits)}</section>`;
 }
 
-function creditTable(credits) {
-  const body = credits.map((credit) => {
+function creditList(credits) {
+  const items = credits.map((credit) => {
     const expired = isExpired(credit.status);
-    const rowClass = expired ? ` class="is-expired"` : "";
+    const itemClass = expired ? ` class="is-expired"` : "";
     const status = expired ? "Expired — not spendable" : escapeHtml(credit.status || "Active");
     const remaining = expired
-      ? `${escapeHtml(money(credit.remaining, credit.remaining))}<br><span class="account-credit-note">Unused amount that expired</span>`
+      ? `${escapeHtml(money(credit.remaining, credit.remaining))} <span class="account-credit-note">Unused amount that expired</span>`
       : escapeHtml(money(credit.remaining, credit.remaining));
-    return `<tr${rowClass}><td>${escapeHtml(credit.event)}</td><td>${escapeHtml(credit.earned)}</td><td>${escapeHtml(money(credit.amount, credit.amount))}</td><td>${remaining}</td><td>${escapeHtml(credit.expires)}</td><td>${status}</td></tr>`;
+    return `<li${itemClass}><strong>${escapeHtml(credit.event)}</strong><br>Date Earned: ${escapeHtml(credit.earned)}<br>Amount Earned: ${escapeHtml(money(credit.amount, credit.amount))}<br>Remaining: ${remaining}<br>Expires: ${escapeHtml(credit.expires)}<br>Status: ${status}</li>`;
   }).join("");
-  return `<div class="account-credit-scroll"><table class="account-scores account-credit-table"><thead><tr><th scope="col">Event</th><th scope="col">Date Earned</th><th scope="col">Amount Earned</th><th scope="col">Remaining</th><th scope="col">Expires</th><th scope="col">Status</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<ul class="account-list account-credit-list">${items}</ul>`;
 }
 
 export function playerCredit(creditValues, totalValues, email) {

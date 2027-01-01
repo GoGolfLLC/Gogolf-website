@@ -1787,22 +1787,16 @@ body.faq-chat-open {
   color: var(--navy);
 }
 
-.account-credit-scroll {
-  overflow-x: auto;
-  margin: 0.75rem 0 0;
+.account-credit-list {
+  margin-top: 0.75rem;
 }
 
-.account-credit-table {
-  min-width: 32rem;
-}
-
-.account-credit-table tr.is-expired td {
+.account-credit-list li.is-expired {
   color: var(--muted);
 }
 
 .account-credit-note {
-  display: block;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
 }
 
 @media (min-width: 700px) {
