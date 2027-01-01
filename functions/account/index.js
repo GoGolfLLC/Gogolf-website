@@ -1,16 +1,30 @@
 import { acuityConfigured, escapeHtml, loginConfigured, memberPackages, readSession, sessionCookie, simulatorUrl, upcomingAppointments } from "../_lib/auth.js";
+import { creditMarkup, creditSection, isPreviewHostname, sampleCredit } from "../_lib/credit.js";
 import { lessonsSection } from "../_lib/lessons.js";
 
 export async function onRequestGet(context) {
   const { request, env } = context;
-  const session = await readSession(request, env);
-  const html = session ? await portalHtml(env, session) : loginHtml(loginConfigured(env));
+  const url = new URL(request.url);
   const headers = new Headers({
     "content-type": "text/html; charset=utf-8",
     "cache-control": "no-store"
   });
+  if (isPreviewHostname(url.hostname) && url.searchParams.get("demo") === "shop-credit") {
+    return new Response(demoCreditHtml(), { headers });
+  }
+  const session = await readSession(request, env);
+  const html = session ? await portalHtml(env, session, url.hostname) : loginHtml(loginConfigured(env));
   if (session) headers.append("Set-Cookie", await sessionCookie(env, session.email, session.name));
   return new Response(html, { headers });
+}
+
+function demoCreditHtml() {
+  return pageShell("My Go Golf", `
+    <h1>My Go Golf</h1>
+    <p>Preview only. This page shows sample shop credit so the section can be reviewed without a player login.</p>
+    ${creditMarkup(sampleCredit())}
+    <p><a href="/account">Back to log in</a></p>
+  `);
 }
 
 function loginHtml(ready) {
@@ -66,7 +80,7 @@ function loginHtml(ready) {
   return pageShell("Log in", `<h1>My Go Golf</h1>${form}`);
 }
 
-async function portalHtml(env, session) {
+async function portalHtml(env, session, hostname) {
   const bookings = await upcomingAppointments(env, session.email);
   let list;
   if (!acuityConfigured(env)) {
@@ -81,6 +95,7 @@ async function portalHtml(env, session) {
   const book = simulatorUrl(session);
   const packages = await memberPackages(env, session.email);
   const lessons = await lessonsSection(env, session.email);
+  const credit = await creditSection(env, session.email, hostname);
   return pageShell("My Go Golf", `
     <h1>My Go Golf</h1>
     <p>Signed in as ${escapeHtml(session.email)}</p>
@@ -95,6 +110,7 @@ async function portalHtml(env, session) {
     </article>
     <h2>Packages</h2>
     ${packagesMarkup(packages)}
+    ${credit}
     ${lessons}
     <h2>Upcoming bookings</h2>
     ${list}

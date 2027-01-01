@@ -1777,6 +1777,28 @@ body.faq-chat-open {
   display: none;
 }
 
+.account-credit-balance {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.account-credit-sample {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.account-credit-list {
+  margin-top: 0.75rem;
+}
+
+.account-credit-list li.is-expired {
+  color: var(--muted);
+}
+
+.account-credit-note {
+  font-size: 0.85rem;
+}
+
 @media (min-width: 700px) {
   .merch-grid {
     grid-template-columns: 1fr 1fr;
