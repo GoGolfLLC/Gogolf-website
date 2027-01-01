@@ -331,7 +331,7 @@ async function readRange(token, spreadsheetId, range) {
   }
 }
 
-async function googleToken(env, refresh) {
+export async function googleToken(env, refresh) {
   const kv = env.AUTH_KV;
   if (refresh) {
     try { await kv.delete("gsheets:token"); } catch (err) { /* keep going */ }
