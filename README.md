@@ -35,6 +35,7 @@ Open http://localhost:8000 . Page addresses look like http://localhost:8000/eval
 | Simulator Rental | `/simulator-rental` | |
 | Club Fitting | `/club-fitting` | `/club-fitting-1` |
 | Leagues | `/leagues` | |
+| Events | `/events` | |
 | Fitness | `/fitness` | |
 | Junior Golf | `/junior-golf` | `/junior-series` redirects here |
 | 2029 PGA Championship | `/2029-pga-championship` | |
@@ -77,7 +78,7 @@ These GoDaddy stock photos were not copied onto the new site, because that licen
 | `stock-051de6e9e3e1.jpg` | Cancellations, page background | Optional. The page is plain on purpose |
 | `stock-34435.jpg` | Holiday Hours, fireworks | Not used. The page has no photo |
 
-`img_6427.jpg` is the photo of the Go Golf logo on the wall. It used to sit on the Home "Upcoming Events" card. That card linked nowhere and there is no events page, so the card was removed. The photo is now next to the contact details on Home.
+`img_6427.jpg` is the photo of the Go Golf logo on the wall. It used to sit on the Home "Upcoming Events" card. That card linked nowhere, so the card was removed. The photo is now next to the contact details on Home. The 2027 events calendar is at `/events`.
 
 `thumbnail_gogolf2.jpg` was a duplicate of `gogolf2.jpg`. The site uses `gogolf2.jpg`.
 
@@ -130,7 +131,7 @@ Call, text, and email stay on the Contact Us page next to the form.
 
 - Typos fixed: "schedule your next club fitting" and "$100 upcharge" on Rich's lesson terms. The word Simulator was already spelled correctly on the site. The Acuity package name "Simuator" was not copied.
 - The Fitness page no longer includes the leftover template line about Go Golf being founded in 2005 and selling equipment worldwide.
-- The Home "Upcoming Events" card was removed. It pointed at `#` and there is no events page.
+- The Home "Upcoming Events" card was removed. It pointed at `#`. The 2027 events calendar is at `/events`.
 - The old "Book Your Evaluation!" popup was not rebuilt. The bar at the top of every page says "Click here to book your golf evaluation" and links to Evaluations. Home shows Filindo Colace's evaluation ($260) and Rich Stolz's evaluation ($225) side by side. Both cards use the description and the Acuity booking link from the Evaluations page. On a narrow screen Filindo's card is first. Both evaluations are also on Evaluations.
 - A few prices were printed without a dollar sign on the old site (playing lessons 300, 500, and 100; simulator packages 240, 360, and 600; corporate tiers 500, 1000, 2000, and 3000). They are shown with a `$` here. The amounts are unchanged.
 - Simulator prices are the pre-tax amounts from the old site. Memberships and packages still say tax is not included. Acuity shows tax-inclusive totals. Those Acuity totals were not copied onto the page.
